@@ -4,10 +4,15 @@ import Dashboard from './pages/Dashboard'
 import StatisticsPage from './pages/StatisticsPage'
 import Configurations from './pages/Configuration'
 import DisasterReport from './pages/DisasterReport'
-import Virat from './pages/Virat'
+
 import Login from './pages/Login'
+import Signup from './pages/Signup'
+import { useDataInitializer } from './hooks/useDataInitializer'
 
 const App = () => {
+  // Initialize data on app start/refresh
+  useDataInitializer();
+
   return (
     <div className=''>
       {/* <Navbar/> */}
@@ -16,8 +21,8 @@ const App = () => {
         <Route path='/statistics' element={<StatisticsPage/>}/>
         <Route path='/configurations' element={<Configurations/>} />
         <Route path='/disaster/:slug' element={<DisasterReport/>} />
-        <Route path='/virat' element={<Virat/>}/>
         <Route path='/login' element={<Login/>} />
+        <Route path='/signup' element={<Signup/>} />
       </Routes>
     </div>
   )

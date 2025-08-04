@@ -12,13 +12,23 @@ interface DisastersProps {
 export function Disasters({ disasters }: DisastersProps) {
     const section = useDisasterStore((state) => state.section);
 
+    // Ensure disasters is an array
+    const disastersArray = Array.isArray(disasters) ? disasters : [];
+
     return (
         <div className='flex flex-col items-center p-4 w-full h-full'>
             <FilterSection />
             {section === "disasters" ? (
-                disasters.map((disaster) => (
-                    <DisasterCard key={disaster._id} disasterData={disaster} />
-                ))
+                disastersArray.length > 0 ? (
+                    disastersArray.map((disaster) => (
+                        <DisasterCard key={disaster._id} disasterData={disaster} />
+                    ))
+                ) : (
+                    <div className="text-center text-gray-500 mt-8">
+                        <p>No disasters found</p>
+                        <p className="text-sm">Loading disaster data...</p>
+                    </div>
+                )
             ) : section === "disasterinfo" ? (
                 <DisasterInfo />
             ) : null}

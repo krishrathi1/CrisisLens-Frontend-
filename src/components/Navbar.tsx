@@ -54,9 +54,7 @@ export function Navbar() {
                     <NavLink href="/statistics" icon={<BarChart />}>
                         Statistics
                     </NavLink>
-                    <NavLink href="/virat" icon={<Settings />}>
-                        Trends
-                    </NavLink>
+
                     <NavLink href="/login">
                         Login
                     </NavLink>
